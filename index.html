@@ -1,0 +1,285 @@
+<!doctype html>
+<html lang="th">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>เที่ยวบ้านเรา | จังหวัดประจวบคีรีขันธ์</title>
+  <link rel="stylesheet" href="style.css">
+  <style>
+    /* สไตล์กล่อง Login ด่านแรก */
+    .login-box {
+      max-width: 400px;
+      margin: 50px auto;
+      background-color: #ffffff;
+      border: 2px solid #ffe0ec;
+      padding: 35px 30px;
+      border-radius: 20px;
+      box-shadow: 0 6px 20px rgba(130, 204, 221, 0.25);
+      text-align: center;
+    }
+    .login-box h1 { margin-bottom: 10px; color: #d65a8a; }
+    .login-subtitle { font-size: 14px; color: #636e72; margin-bottom: 25px; }
+    .form-group { text-align: left; margin-bottom: 15px; }
+    .form-group label { display: block; margin-bottom: 6px; font-weight: bold; color: #4a8db7; }
+    .form-group input {
+      width: 100%; padding: 10px 14px; border: 2px solid #d6efff;
+      border-radius: 12px; box-sizing: border-box; font-size: 16px; outline: none;
+    }
+    .form-group input:focus { border-color: #f78fb3; }
+    .btn-login {
+      width: 100%; padding: 12px;
+      background: linear-gradient(90deg, #f78fb3 0%, #82ccdd 100%);
+      color: white; border: none; border-radius: 25px;
+      font-size: 16px; font-weight: bold; cursor: pointer; margin-top: 10px;
+    }
+
+    /* สไตล์สไลด์โชว์หน้าแรก */
+    .slideshow-container {
+      position: relative;
+      max-width: 800px;
+      margin: 20px auto;
+      overflow: hidden;
+      border-radius: 16px;
+      border: 4px solid #ffffff;
+      box-shadow: 0 6px 15px rgba(247, 143, 179, 0.25);
+    }
+    .mySlides {
+      display: none;
+      width: 100%;
+      height: 400px;
+      object-fit: cover;
+    }
+    .prev, .next {
+      cursor: pointer;
+      position: absolute;
+      top: 50%;
+      transform: translateY(-50%);
+      padding: 12px 16px;
+      color: white;
+      font-weight: bold;
+      font-size: 18px;
+      background-color: rgba(247, 143, 179, 0.75);
+      border: none;
+      border-radius: 50%;
+      user-select: none;
+    }
+    .next { right: 12px; }
+    .prev { left: 12px; }
+    .prev:hover, .next:hover { background-color: rgba(130, 204, 221, 0.9); }
+    .dots-container { text-align: center; margin-top: 12px; }
+    .dot {
+      cursor: pointer;
+      height: 12px;
+      width: 12px;
+      margin: 0 4px;
+      background-color: #cbe7f5;
+      border-radius: 50%;
+      display: inline-block;
+    }
+    .active, .dot:hover { background-color: #f78fb3; }
+
+    /* สไตล์ส่วนจุดชมวิวด้านล่าง */
+    .viewpoint-section { max-width: 800px; margin: 40px auto; text-align: left; }
+    .viewpoint-section h2 { color: #d65a8a; text-align: center; margin-bottom: 20px; }
+    .viewpoint-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+      gap: 20px;
+    }
+    .viewpoint-card {
+      background-color: #ffffff;
+      border: 2px solid #ffe0ec;
+      border-radius: 16px;
+      overflow: hidden;
+      box-shadow: 0 4px 12px rgba(247, 143, 179, 0.15);
+    }
+    .viewpoint-card img { width: 100%; height: 200px; object-fit: cover; display: block; }
+    .viewpoint-info { padding: 16px; }
+    .viewpoint-info h3 { margin: 0 0 8px 0; color: #4a8db7; font-size: 18px; }
+    .viewpoint-info p { margin: 0; font-size: 14px; color: #636e72; line-height: 1.5; }
+  </style>
+</head>
+<body>
+
+  <!-- ================= ส่วนที่ 1: หน้า Login ================= -->
+  <div id="loginScreen">
+    <header>
+      <p class="site-name" style="margin: 0; text-align: center;">เที่ยวบ้านเรา | จังหวัดประจวบคีรีขันธ์</p>
+    </header>
+
+    <main>
+      <div class="login-box">
+        <h1>เข้าสู่ระบบ</h1>
+        <p class="login-subtitle">กรอกชื่อผู้ใช้และรหัสผ่านของคุณเพื่อเข้าชมเว็บไซต์</p>
+        
+        <form id="authForm">
+          <div class="form-group">
+            <label for="username">ชื่อผู้ใช้</label>
+            <input type="text" id="username" placeholder="ตั้งชื่อผู้ใช้ของคุณได้เลย" required>
+          </div>
+          <div class="form-group">
+            <label for="password">รหัสผ่าน</label>
+            <input type="password" id="password" placeholder="ตั้งรหัสผ่านของคุณได้เลย" required>
+          </div>
+          <button type="submit" class="btn-login">เข้าสู่ระบบ</button>
+        </form>
+      </div>
+    </main>
+  </div>
+
+  <!-- ================= ส่วนที่ 2: หน้าข้อมูลหลัก ================= -->
+  <div id="mainScreen" style="display: none;">
+    <header>
+      <p class="site-name">เที่ยวบ้านเรา</p>
+      <nav aria-label="เมนูหลัก">
+        <ul>
+          <li><a href="index.html" aria-current="page">หน้าแรก</a></li>
+          <li><a href="places.html">ที่เที่ยว</a></li>
+          <li><a href="food.html">อาหาร</a></li>
+          <li><a href="plan.html">วางแผนเที่ยว</a></li>
+          <li><a href="travel.html">ข้อมูลการเดินทาง</a></li>
+          <li><a href="#" onclick="logout()">ออกจากระบบ (<span id="showUser"></span>)</a></li>
+        </ul>
+      </nav>
+    </header>
+
+    <main>
+      <h1>เที่ยวบ้านเราในหนึ่งวัน</h1>
+      <p>สถานที่ท่องเที่ยวจังหวัดประจวบคีรีขันธ์</p>
+      
+      <div class="slideshow-container">
+        <img class="mySlides" src="images/pic1.png" alt="เที่ยวบ้านเราในหนึ่งวัน">
+        <img class="mySlides" src="images/aomanow.jpg" alt="อ่าวมะนาว">
+        <img class="mySlides" src="images/Kaow.jpg" alt="เขาช่องกระจก">
+        <img class="mySlides" src="images/KLM.jpg" alt="เขาล้อมหมวก">
+        <img class="mySlides" src="images/lukmuang.jpg" alt="ศาลหลักเมืองประจวบคีรีขันธ์">
+        <img class="mySlides" src="images/sapanpla.jpg" alt="สะพานสราญวิถี">
+       
+        <button class="prev" onclick="plusSlides(-1)">❮</button>
+        <button class="next" onclick="plusSlides(1)">❯</button>
+      </div>
+
+      <div class="dots-container" id="dotsContainer"></div>
+
+      <p>ชวนเดินตลาด ชิมอาหารพื้นถิ่น และพักชมวิวในชุมชนเมืองประจวบคีรีขันธ์</p>
+
+      <section class="card">
+        <h2>เริ่มจากจุดที่คุณสนใจ</h2>
+        <p>เลือกสถานที่ที่อยากไป แล้วจัดเส้นทางให้เหมาะกับเวลาของคุณ</p>
+        <a class="button" href="places.html">ดูแหล่งท่องเที่ยว</a>
+      </section>
+
+      <section class="viewpoint-section">
+        <h2>จุดชมวิวและแลนด์มาร์กห้ามพลาด</h2>
+        <div class="viewpoint-grid">
+          <article class="viewpoint-card">
+            <img src="images/aomanow.jpg" alt="อ่าวมะนาว">
+            <div class="viewpoint-info">
+              <h3>อ่าวมะนาว</h3>
+              <p>ชายหาดโค้งสวย น้ำทะเลใส เงียบสงบ เหมาะสำหรับนั่งพักผ่อนรับลมทะเลและถ่ายรูปคู่ป้ายอ่าวมะนาว</p>
+            </div>
+          </article>
+
+          <article class="viewpoint-card">
+            <img src="images/Kaow.jpg" alt="เขาช่องกระจก">
+            <div class="viewpoint-info">
+              <h3>เขาช่องกระจก</h3>
+              <p>เดินขึ้นบันได 396 ขั้น ชมวิวเมืองสามอ่าวแบบ 360 องศา ทั้งอ่าวประจวบ อ่าวน้อย และอ่าวมะนาว</p>
+            </div>
+          </article>
+
+          <article class="viewpoint-card">
+            <img src="images/KLM.jpg" alt="เขาล้อมหมวก">
+            <div class="viewpoint-info">
+              <h3>เขาล้อมหมวก</h3>
+              <p>จุดชมวิวสุดท้าทายภายในกองบิน 5 มองเห็นโค้งอ่าวมะนาวและทะเลสีครามได้อย่างชัดเจน</p>
+            </div>
+          </article>
+
+          <article class="viewpoint-card">
+            <img src="images/sapanpla.jpg" alt="สะพานสราญวิถี">
+            <div class="viewpoint-info">
+              <h3>สะพานสราญวิถี</h3>
+              <p>สะพานสีแดงทอดยาวลงสู่ทะเลอ่าวประจวบ จุดชมวิวพระอาทิตย์ขึ้นและเดินเล่นรับลมทะเลสุดโรแมนติก</p>
+            </div>
+          </article>
+        </div>
+      </section>
+    </main>
+  </div>
+
+  <footer>
+    <p>นัฐญาดา รหัส 010 | ใบงานฝึกปฏิบัติวิชาการสร้างเว็บไซต์ทางธุรกิจ</p>
+  </footer>
+
+  <script>
+    const savedUser = localStorage.getItem("currentUser");
+    if (savedUser) {
+      showMainContent(savedUser);
+    }
+
+    function showMainContent(username) {
+      document.getElementById("loginScreen").style.display = "none";
+      document.getElementById("mainScreen").style.display = "block";
+      document.getElementById("showUser").innerText = username;
+    }
+
+    function logout() {
+      localStorage.removeItem("currentUser");
+      document.getElementById("mainScreen").style.display = "none";
+      document.getElementById("loginScreen").style.display = "block";
+    }
+
+    document.getElementById("authForm").addEventListener("submit", function(event) {
+      event.preventDefault();
+      const user = document.getElementById("username").value.trim();
+      const pass = document.getElementById("password").value.trim();
+
+      if (user !== "" && pass !== "") {
+        localStorage.setItem("currentUser", user);
+        alert("เข้าสู่ระบบสำเร็จ! ยินดีต้อนรับคุณ " + user);
+        showMainContent(user);
+      }
+    });
+
+    let slideIndex = 1;
+    const slides = document.getElementsByClassName("mySlides");
+    const dotsContainer = document.getElementById("dotsContainer");
+
+    for (let i = 0; i < slides.length; i++) {
+      const dot = document.createElement("span");
+      dot.className = "dot";
+      dot.onclick = function() { currentSlide(i + 1); };
+      dotsContainer.appendChild(dot);
+    }
+
+    showSlides(slideIndex);
+
+    setInterval(function() {
+      plusSlides(1);
+    }, 3000);
+
+    function plusSlides(n) {
+      showSlides(slideIndex += n);
+    }
+
+    function currentSlide(n) {
+      showSlides(slideIndex = n);
+    }
+
+    function showSlides(n) {
+      let dots = document.getElementsByClassName("dot");
+      if (n > slides.length) { slideIndex = 1; }
+      if (n < 1) { slideIndex = slides.length; }
+      for (let i = 0; i < slides.length; i++) {
+        slides[i].style.display = "none";
+      }
+      for (let i = 0; i < dots.length; i++) {
+        dots[i].className = dots[i].className.replace(" active", "");
+      }
+      slides[slideIndex - 1].style.display = "block";
+      dots[slideIndex - 1].className += " active";
+    }
+  </script>
+</body>
+</html>
